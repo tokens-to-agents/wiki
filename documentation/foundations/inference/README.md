@@ -32,7 +32,7 @@ layout:
 
 ### The map
 
-<figure><img src="../../.gitbook/assets/0.inference_ai-inference-hub-map_v3.png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../.gitbook/assets/0.inference_ai-inference-hub-map_v4.png" alt=""><figcaption></figcaption></figure>
 
 1. **Download:** The version comes from the model's page on Hugging Face (see [Model](../model/)) and is stored on the disk once.
 2. **Prompt:** Text, speech, or a photo with a question, typed in the **app**, here Ollama. The app is built on an **engine**, here [llama.cpp](https://github.com/ggml-org/llama.cpp), which loads the file, cuts the prompt into tokens, runs the model's math and the sampler (see [Engines & kernels](gpu-and-memory/engines-and-kernels.md)); others exist, such as MLX on Macs, vLLM on servers and [PyTorch](https://pytorch.org) for images. Model and engine are independent: a version runs in any engine that reads its format (`.gguf` in llama.cpp, `.safetensors` in PyTorch).
@@ -49,9 +49,9 @@ layout:
 
 **Image**, in a fixed number of steps. See [Image & video](image-and-video.md).
 
-* **Text encoder:** A language model turns the prompt into numbers that guide the image.
-* **Noise:** A grid of random numbers, made from the **seed**, in the **latent space**: 128 × 128 × 16 numbers for a 1024 × 1024 image with Flux.1, 12 times fewer than the pixels.
-* **Diffusion model:** Removes part of the noise at each step, about 20 steps, guided by the prompt with **CFG**.
+* **Text encoder:** A language model (Qwen3-4B for FLUX.2 \[klein] 4B) reads the prompt and writes nothing: its lists of numbers guide the picture.
+* **Noise:** A grid of random numbers, made from the **seed**, in the **latent space**: 64 × 64 patches of 128 numbers for a 1024 × 1024 image with FLUX.2 \[klein] 4B, 6 times fewer than the pixels.
+* **Diffusion model:** A transformer that removes part of the noise at each step, 4 steps for FLUX.2 \[klein] 4B (50 for its base model), guided by the prompt with **CFG**.
 * **VAE:** Turns the final latent into pixels, once. Video works the same way on a block of frames.
 
 **Pictures and sound**, at both ends of the text loop:
@@ -66,7 +66,7 @@ On a Mac, the GPU and the processor share one **unified memory**, so there is no
 
 ### How fast it can go
 
-Every token reads all the weights from VRAM, so the speed ceiling is the memory bandwidth divided by the size of the weights: 1,792 GB/s ÷ 4.92 GB = about 364 tokens per second for this example. Real speed is lower, since the KV cache is read too and the engine has other work. A version twice as small can go up to twice as fast, which is one reason to [quantize](../model/quantization/).
+For every token, the weights are sent (read) from VRAM to the cores, nearly all of the file, so the speed ceiling is the memory bandwidth divided by the size of the weights: 1,792 GB/s ÷ 4.92 GB = about 364 tokens per second for this example. Real speed is lower, since the KV cache is read too and the engine has other work. A version twice as small can go up to twice as fast, which is one reason to [quantize](../model/quantization/).
 
 On a server, one GPU answers many users at once. Their tokens are processed together (**batching**), so each step still reads the weights once but writes one token for every user in the batch: the total output grows with the batch, until the GPU's arithmetic, rather than its memory, becomes the limit. This is how a provider spreads the cost of its hardware (see **Serving at scale**).
 

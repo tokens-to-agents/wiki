@@ -159,7 +159,7 @@ Most current models change the details of this plan, not the plan itself.
 * **Encoder-decoder:** The 2017 design, built for translation, had two stacks: an **encoder** that read the sentence to translate without a mask, and a **decoder** that wrote the translation with it. Llama and GPT models keep only the decoder (**decoder-only**); models built only to read text, such as BERT, keep the encoder. In the paper's figure, reused in many articles, the output table is labelled Linear.
 * **Experts:** The feed-forward part split into experts, a few used per token (Mixture of experts).
 * **Lighter attention:** Keys and values stored compressed (MLA, DeepSeek), attention limited to recent tokens in some layers (gpt-oss), or replaced in most layers by a mechanism with a fixed-size state (36 of the 48 layers of Qwen3.5-122B-A10B). All shrink the KV cache (see [what labs do about it](../../inference/text-generation/kv-cache.md#what-labs-do-about-it)).
-* **Pictures:** Image models such as Flux and Stable Diffusion 3 use a transformer in place of the older U-Net, working on patches of the latent (a diffusion transformer, DiT; see [Image & video](../../inference/image-and-video.md)). The vision encoder of a multimodal model is a transformer too (see **Multimodal models**).
+* **Pictures:** Image models such as Flux and Stable Diffusion 3 use a transformer in place of the older U-Net, working on patches of the latent (a diffusion transformer, DiT; see [Image & video](../../inference/image-and-video.md#the-diffusion-model)). The vision encoder of a multimodal model is a transformer too (see **Multimodal models**).
 
 #### **Resources**
 

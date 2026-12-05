@@ -117,7 +117,7 @@ Cache size limits how many users and how much context a server can handle, so re
 
 What a window costs depends on the design, layers and keys per layer, not on the parameter count.
 
-Two other things share the name only. TeaCache and MagCache, in video tools such as [Wan2GP](https://github.com/deepbeepmeep/Wan2GP), reuse results between denoising steps (see [Image & video](../image-and-video.md)) and keep no keys or values. A chat app's memory of earlier conversations is text kept in files and sent again in the context (see **Memory**).
+Two other things share the name only. TeaCache and MagCache, in video tools such as [Wan2GP](https://github.com/deepbeepmeep/Wan2GP), reuse results between denoising steps (see [Image & video](../image-and-video.md#steps)) and keep no keys or values. A chat app's memory of earlier conversations is text kept in files and sent again in the context (see **Memory**).
 
 #### Resources
 
