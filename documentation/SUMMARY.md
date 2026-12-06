@@ -35,6 +35,7 @@
     * [Tokens](foundations/inference/text-generation/tokens.md)
     * [Sampling](foundations/inference/text-generation/sampling.md)
     * [KV cache](foundations/inference/text-generation/kv-cache.md)
+    * [Reasoning](foundations/inference/text-generation/reasoning.md)
   * [Image & video](foundations/inference/image-and-video.md)
 * [Agents](foundations/agents.md)
 * [Limits](foundations/limits.md)

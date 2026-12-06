@@ -86,7 +86,7 @@ Before pre-training, the lab plans the model's size and how much text it will re
 
 ### Reinforcement learning on checkable answers
 
-This is method C of post-training. Like preferences (method B), it trains the model on its own answers, but a program checks each answer instead of a person: a math result, or code that must pass its tests. Both are **reinforcement learning**: the model tries, gets a reward, and its weights move toward what was rewarded. This is how **reasoning models**, which write a long chain of thinking before answering, are trained (see **Reasoning**).
+This is method C of post-training. Like preferences (method B), it trains the model on its own answers, but a program checks each answer instead of a person: a math result, or code that must pass its tests. Both are **reinforcement learning**: the model tries, gets a reward, and its weights move toward what was rewarded. This is how **reasoning models**, which write a long chain of thinking before answering, are trained (see [Reasoning](../inference/text-generation/reasoning.md)).
 
 <figure><img src="../../.gitbook/assets/4.how-a-model-learns_ai-learn-rl-checkable-answers_v1.png" alt=""><figcaption></figcaption></figure>
 

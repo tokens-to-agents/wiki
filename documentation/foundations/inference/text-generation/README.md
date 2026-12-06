@@ -44,7 +44,7 @@ One message, from the app's window to the answer. Steps 1 to 3 happen once per m
 7. **Stop or go on:** If it is the end token, the engine stops the loop and tells the app that the answer is complete; nothing is shown. If not, the tokenizer turns its number back into text, and the app shows it at once.
 8. **Next turn:** The token goes back in, alone, as the newest token, at place 34, and the loop starts again at step 4: the output table never becomes the input.
 
-Reasoning models first write thinking tokens in this same loop, then the answer (see **Reasoning**).
+Reasoning models first write thinking tokens in this same loop, then the answer (see [Reasoning](reasoning.md)).
 
 ### Prefill and decode
 
@@ -81,7 +81,7 @@ A token, once written, stays: the loop has no step that goes back to change one.
 * **B, what follows:** Once "7" is written, each later token is picked to fit a text that contains it, and ", two years before the 1889 World's Fair" is a likely continuation. The error ends up inside a sentence that sounds right.
 * **Why:** At every turn the model only scores the next token of the text as it stands. Its own earlier tokens count exactly like your prompt: it has no step to reread them and correct one.
 
-This is one cause of hallucinations, the plausible but false statements a model can write: it is trained to write likely text, not checked text, and an early slip stays (see **Limits**). Reasoning models write thinking tokens first, where an error can be noticed and contradicted later in the text; the earlier tokens still cannot be changed.
+This is one cause of hallucinations, the plausible but false statements a model can write: it is trained to write likely text, not checked text, and an early slip stays (see **Limits**). [Reasoning models](reasoning.md#what-the-thinking-holds) write thinking tokens first, where an error can be noticed and contradicted later in the text; the earlier tokens still cannot be changed.
 
 ### The context window
 

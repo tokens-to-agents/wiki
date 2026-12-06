@@ -109,7 +109,7 @@ The team that trained a model publishes the settings it tested the model with; a
 
 * **A, in a file:** Meta's `generation_config.json` for Llama 3.1 8B Instruct sets temperature 0.6 and top-p 0.9. llama.cpp's converter copies these values into the `.gguf` (`general.sampling.temp`, `general.sampling.top_p`), and llama.cpp uses them for every setting the command line or the request leaves unset. A `.gguf` made before the converter did this carries none.
 * **Who wins:** In llama.cpp, a value sent with the request comes first, then the command line, then the `.gguf`, then llama.cpp's own default. An app that sends its own values hides the file's: [TextGen](https://github.com/oobabooga/textgen) sends its preset with every request (by default "Top-P": temperature 1, top-p 0.95), so the values are set there by hand.
-* **B, in the text:** Qwen3.5-9B has no such file; its card gives four sets of values, by mode (thinking or not) and task. No engine reads a card, so the values are typed in, and the same name can be applied differently or not at all from one engine to another.
+* **B, in the text:** Qwen3.5-9B has no such file; its card gives four sets of values, by mode ([thinking or not](reasoning.md#thinking-on-or-off)) and task. No engine reads a card, so the values are typed in, and the same name can be applied differently or not at all from one engine to another.
 
 | Setting             | llama.cpp's own default | Llama 3.1 8B Instruct (file) | Qwen3.5, thinking, general | Qwen3.5, non-thinking, general |
 | ------------------- | ----------------------- | ---------------------------- | -------------------------- | ------------------------------ |

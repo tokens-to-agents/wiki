@@ -23,7 +23,7 @@ layout:
 
 # Reasoning & agents (2024–today)
 
-This page zooms on the last band of the History map, the era still under way. It covers two turning points, models that think before they answer (from September 2024) and models that act through tools (2025–2026), and the money and rules that grew around them. This page is updated when the era changes; every dated event, with its source, is in the [timeline of the Explorer](https://explorer-vxv3.vercel.app/timeline).
+This page zooms on the last band of the History map, the era still under way. It covers two turning points, models that think before they answer (from September 2024) and models that act through tools (2025–2026), and the money and rules that grew around them. This page is updated when the era changes; every dated event, with its source, is in the [timeline of the Explorer](https://explorer-one-phi.vercel.app/timeline).
 
 {% hint style="info" %}
 **Since 2024, a better answer can come from two sources: a bigger training run, or more thinking each time the model answers.** Models also learned to act: by 2026, agents edit code, use computers and run on personal machines, and the money spent on the infrastructure reaches hundreds of billions of dollars a year.
@@ -35,9 +35,9 @@ Until 2024, models were trained to answer directly, token after token. The chart
 
 <figure><img src="../../.gitbook/assets/0_reasoning-and-agents_ai-reasoning-agents-thinking-time_v1.png" alt=""><figcaption></figcaption></figure>
 
-* **How o1 was trained:** OpenAI used reinforcement learning, training by trial and reward, on problems whose answers can be checked. The model learned to write out a chain of reasoning, spot its mistakes and try another approach before answering. OpenAI presented it on 12 September 2024.
+* **How o1 was trained:** OpenAI used [reinforcement learning](../../foundations/model/how-a-model-learns.md#reinforcement-learning-on-checkable-answers), training by trial and reward, on problems whose answers can be checked. The model learned to write out a chain of reasoning, spot its mistakes and try another approach before answering. OpenAI presented it on 12 September 2024.
 * **The exam:** The AIME is a US high-school math competition of 15 problems. GPT-4o solved 12 % of them on average; o1 solved 74 % with one answer per problem, 83 % when it answered 64 times and kept the most common answer, and 93 % when a scoring model picked the best of 1,000 answers.
-* **A second axis:** Results improved both with more training and with more thinking at answer time. Until then, a better model meant a bigger training run; from now on, a lab could also spend more computing power on each answer. How thinking tokens work, and what they cost, will be explained on a **Reasoning** page.
+* **A second axis:** Results improved both with more training and with more thinking at answer time. Until then, a better model meant a bigger training run; from now on, a lab could also spend more computing power on each answer. How thinking tokens work, and what they cost, will be explained on a [Reasoning](../../foundations/inference/text-generation/reasoning.md) page.
 
 On 20 January 2025, the Chinese lab DeepSeek released R1, a reasoning model with open weights under the MIT licence, which matched o1 on math and code according to DeepSeek. It was reported to have cost far less to train than comparable models. On 27 January, NVIDIA's shares fell about 17 %, the largest one-day loss of market value of any US company. Spending on chips nevertheless kept rising (see below).
 
