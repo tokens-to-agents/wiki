@@ -36,6 +36,7 @@
     * [Sampling](foundations/inference/text-generation/sampling.md)
     * [KV cache](foundations/inference/text-generation/kv-cache.md)
     * [Reasoning](foundations/inference/text-generation/reasoning.md)
+  * [Multimodal models](foundations/inference/multimodal-models.md)
   * [Image & video](foundations/inference/image-and-video.md)
 * [Agents](foundations/agents.md)
 * [Limits](foundations/limits.md)

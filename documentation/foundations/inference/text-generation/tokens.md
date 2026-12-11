@@ -82,7 +82,7 @@ Each lab picks a size: 32,000 for Llama 2, 128,256 for Llama 3, about 200,000 fo
 
 ### Other kinds of tokens
 
-Models that read pictures or sound also take in **image tokens** and **audio tokens**, which are not pieces of text and have no vocabulary of this kind. An image token is a list of numbers computed from one area of a picture: Gemma 3 makes 256 per image (see the photo input on the Inference map). An audio token is a code for a short slice of sound. See **Multimodal models** and **Audio & speech**.
+Models that read pictures or sound also take in **image tokens** and **audio tokens**, which are not pieces of text and have no vocabulary of this kind. An image token is a list of numbers computed from one area of a picture: Gemma 3 makes 256 per image (see the photo input on the Inference map). An audio token is computed the same way from a short slice of sound, 80 ms in Voxtral. See [Multimodal models](../multimodal-models.md) and **Audio & speech**..
 
 ### Resources
 

@@ -80,7 +80,7 @@ The model only writes text; everything an agent does in the world, the harness d
 * **Inference**: what runs on your machine when you use a model.
   * [GPU & memory](inference/gpu-and-memory/): why AI runs on GPUs and why memory matters more than raw power, with [Engines & kernels](inference/gpu-and-memory/engines-and-kernels.md) (the app, the engine and the model, and how software reaches the chip).
   * [Text generation](inference/text-generation/): tokens, the generation loop and the context window, with [Tokens](inference/text-generation/tokens.md) (pieces of text and the tokenizer), [Sampling](inference/text-generation/sampling.md) (the settings that pick each token), [KV cache](inference/text-generation/kv-cache.md) (the memory of a conversation) and [Reasoning](inference/text-generation/reasoning.md) (thinking tokens before the answer).
-  * **Multimodal models**: how a picture or a sound becomes tokens a language model reads.
+  * [Multimodal models](inference/multimodal-models.md): how a picture or a video becomes tokens a language model reads.
   * [Image & video](inference/image-and-video.md): diffusion, the text encoder, the latent space, the diffusion transformer, steps, CFG, the seed and video.
   * **Audio & speech**: speech-to-text, text-to-speech and real-time voice.
   * **Serving at scale**: how one GPU answers many users at once, and why APIs bill per token.
