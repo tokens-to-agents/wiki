@@ -38,6 +38,7 @@
     * [Reasoning](foundations/inference/text-generation/reasoning.md)
   * [Multimodal models](foundations/inference/multimodal-models.md)
   * [Image & video](foundations/inference/image-and-video.md)
+  * [Audio & Speech](foundations/inference/audio-and-speech.md)
 * [Agents](foundations/agents.md)
 * [Limits](foundations/limits.md)
 * [Research frontiers](foundations/research-frontiers.md)
