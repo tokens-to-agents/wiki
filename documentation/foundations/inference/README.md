@@ -56,7 +56,7 @@ layout:
 
 **Pictures and sound**, at both ends of the text loop:
 
-* **Speech in:** A voice app passes the sound to a **speech-to-text** model, such as Whisper, which writes down the words it hears; they become the prompt, and the loop runs as for typed text. Whisper large-v3 reads 30 seconds of sound at a time. See **Audio & speech**.
+* **Speech in:** A voice app passes the sound to a **speech-to-text** model, such as Whisper, which writes down the words it hears; they become the prompt, and the loop runs as for typed text. Whisper large-v3 reads 30 seconds of sound at a time. See [Audio & speech](audio-and-speech.md).
 * **Photo in:** A **multimodal** model has a **vision encoder**, a small model that cuts the picture into patches and turns each into a list of numbers; these lists enter where a text token's row of the token table would (see [how the tables connect](../model/inside-a-model/)). They are called **image tokens**, but they are not in the vocabulary: Gemma 3 4B turns any photo into 256 of them, and prefill and the loop then run as for text. In llama.cpp the encoder is a separate small file (`mmproj`); Llama 3.1 8B has none and reads text only. See [Multimodal models](multimodal-models.md).
 * **Speech out:** A **text-to-speech** model reads the answer aloud.
 

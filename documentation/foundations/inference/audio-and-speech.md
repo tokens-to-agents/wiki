@@ -23,7 +23,7 @@ layout:
 
 # Audio & Speech
 
-Sound reaches a language model as numbers and leaves it as numbers. On the Inference map, this page zooms on the speech input and output, at both ends of the text loop. The example is LFM3-Audio-2B (Liquid AI, October 2026), a model that reads sound and answers in text and speech, in [llama.cpp](https://github.com/ggml-org/llama.cpp)'s server on an RTX 5090, asked aloud "What is the capital of France?".
+Sound reaches a language model as numbers and leaves it as numbers. On the [Inference](./) map, this page zooms on the speech input and output, at both ends of the text loop. The example is LFM3-Audio-2B (Liquid AI, October 2026), a model that reads sound and answers in text and speech, in [llama.cpp](https://github.com/ggml-org/llama.cpp)'s server on an RTX 5090, asked aloud "What is the capital of France?".
 
 {% hint style="info" %}
 **Audio token, audio frame.** An **audio token** is what a model reads: a list of numbers computed from 80 ms of sound, with no token number, like an image token. An **audio frame** is what a model that speaks writes: 12 codes for 80 ms of its voice. Other sources call both "audio tokens". The **window** is, as everywhere on this wiki, the list of places the model reads; the 25-ms pieces of sound that audio code also calls windows are called **slices** here.
@@ -35,15 +35,15 @@ The sound goes through the audio encoder before the language model reads it; the
 
 <figure><img src="../../.gitbook/assets/0.audio-and-speech_ai-audio-map_v1.png" alt=""><figcaption></figcaption></figure>
 
-1. **Record:** The app sends the microphone's sound as it comes: 16,000 samples a second (the design), 32,000 for the 2.0 s question (see Sound as numbers).
+1. **Record:** The app sends the microphone's sound as it comes: 16,000 samples a second (the design), 32,000 for the 2.0 s question (see [Sound as numbers](audio-and-speech.md#sound-as-numbers)).
 2. **Spectrogram:** Every 10 ms, the engine measures how loud each pitch is, in 128 bands: 199 columns of 128 numbers.
-3. **Encode:** The **audio encoder** and its projector turn every 8 columns, 80 ms of sound, into one list of 2,048 numbers: 25 **audio tokens** (see Audio tokens).
-4. **The window:** The engine builds the places the model reads in two parts: **I**, the prompt, places 1 to 35, with the 25 audio tokens (see The window); **II**, the answer, one place more at each turn. Turn 1 reads places 1 to 35 at once (prefill) and writes 36; every later turn reads all the places so far and writes the next, so the model knows what it has already said.
-5. **One turn:** The language model, 24 layers, makes the **final list** at the last place read: what should come next. llama.cpp counts the turns, 6 text then 12 audio (the design), and gives it to the output table, as on Text generation, or to the depth decoder (see Speech out).
+3. **Encode:** The **audio encoder** and its projector turn every 8 columns, 80 ms of sound, into one list of 2,048 numbers: 25 **audio tokens** (see [Audio tokens](audio-and-speech.md#audio-tokens)).
+4. **The window:** The engine builds the places the model reads in two parts: **I**, the prompt, places 1 to 35, with the 25 audio tokens (see [The window](audio-and-speech.md#the-window)); **II**, the answer, one place more at each turn. Turn 1 reads places 1 to 35 at once ([prefill](text-generation/#prefill-and-decode)) and writes 36; every later turn reads all the places so far and writes the next, so the model knows what it has already said.
+5. **One turn:** The language model, 24 layers, makes the **final list** at the last place read: what should come next. llama.cpp counts the turns, 6 text then 12 audio (the design), and gives it to the output table, as on [Text generation](text-generation/), or to the depth decoder (see [Speech out](audio-and-speech.md#speech-out)).
 6. **Pick the codes:** On an audio turn, the **depth decoder** scores 12 slots and the sampler draws one **code** in each: one **audio frame**, 80 ms of voice.
 7. **Decode:** The **codec decoder** turns each audio frame into 80 ms of sound, which the app plays. Each text token or audio frame is also written at the next place of II.
 
-The encoder, the projector, the depth decoder and the codec decoder sit in the `mmproj` file (285 million weights; the language model has 1.73 billion). At your next message, the engine keeps the 67 places (the KV cache) and adds the new ones after them. The voice app of the Inference map works another way, three models with only text between them (see Speech to text); who waits for whom is in Real-time voice.
+The encoder, the projector, the depth decoder and the codec decoder sit in the `mmproj` file (285 million weights; the language model has 1.73 billion). At your next message, the engine keeps the 67 places (the KV cache) and adds the new ones after them. The voice app of the Inference map works another way, three models with only text between them (see [Speech to text](audio-and-speech.md#speech-to-text)); who waits for whom is in [Real-time voice](audio-and-speech.md#real-time-voice).
 
 ### Sound as numbers
 
@@ -77,9 +77,9 @@ A **speech-to-text** model writes down the words it hears, and a text model then
 
 <figure><img src="../../.gitbook/assets/3.audio-and-speech_ai-audio-stt_v1 (1).png" alt=""><figcaption></figcaption></figure>
 
-* **A, 30 s of spectrogram:** Whisper large-v3 (OpenAI, 2023) always reads 30 s, the length it learned on: 3,000 columns, silence after the 2.0 s. Two convolutions (see Audio tokens) make 1,500 lists of 1,280 numbers, one per 20 ms; then 32 layers.
-* **B, the decoder writes the transcript:** The **decoder**, 32 layers, works like a text model and reads the encoder's 1,500 lists at every layer (the 2017 design, see Transformer). Its output table scores Whisper's own 51,866 tokens and the sampler takes the top one (temperature 0, raised step by step when the text comes out repetitive or unlikely).
-* **C, then a text model and a voice:** The transcript is cut into the text model's own tokens and answered as on Text generation. A **text-to-speech** model, learned on texts with their recordings, then reads the answer aloud; many write codec codes, as in Speech out.
+* **A, 30 s of spectrogram:** Whisper large-v3 (OpenAI, 2023) always reads 30 s, the length it learned on: 3,000 columns, silence after the 2.0 s. Two convolutions (see [Audio tokens](audio-and-speech.md#audio-tokens)) make 1,500 lists of 1,280 numbers, one per 20 ms; then 32 layers.
+* **B, the decoder writes the transcript:** The **decoder**, 32 layers, works like a text model and reads the encoder's 1,500 lists at every layer (the 2017 design, see [Transformer](../model/inside-a-model/transformer.md#other-designs)). Its output table scores Whisper's own 51,866 tokens and the sampler takes the top one (temperature 0, raised step by step when the text comes out repetitive or unlikely).
+* **C, then a text model and a voice:** The transcript is cut into the text model's own tokens and answered as on [Text generation](text-generation/). A **text-to-speech** model, learned on texts with their recordings, then reads the answer aloud; many write codec codes, as in [Speech out](audio-and-speech.md#speech-out).
 
 Only words pass between the models: the tone, the voice and the sounds around are lost, and each model waits for the one before, several seconds in a typical pipeline according to Moshi's authors.
 
@@ -107,8 +107,8 @@ The **window** is the list of places the engine gives the language model to read
 
 <figure><img src="../../.gitbook/assets/5.audio-and-speech_ai-audio-window_v1.png" alt=""><figcaption></figcaption></figure>
 
-* **E, place by place:** Places 1 to 4 and 30 to 35 are the chat template; places 5 to 29 hold the 25 audio tokens, where the template has one `<|audio|>` marker. Place 35, `<|mixed_start|>`, is added by llama.cpp's server (the engine, not your app) because the app asked for text and sound. The 35 places are read at once at turn 1 (prefill).
-* **F, typed against spoken:** Typed, the question is 7 text tokens; spoken, 25 audio tokens. Inside the model both are lists of 2,048: a text token picks its list in the token table (see Tokens); an audio token already is one, with no number (see Multimodal models). Sound costs 12.5 places a second, whatever is said; in exchange the places hold how the words were said (see the context window).
+* **E, place by place:** Places 1 to 4 and 30 to 35 are the chat template; places 5 to 29 hold the 25 audio tokens, where the template has one `<|audio|>` marker. Place 35, `<|mixed_start|>`, is added by llama.cpp's server (the engine, not your app) because the app asked for text and sound. The 35 places are read at once at turn 1 ([prefill](text-generation/#prefill-and-decode)).
+* **F, typed against spoken:** Typed, the question is 7 text tokens; spoken, 25 audio tokens. Inside the model both are lists of 2,048: a text token picks its list in the token table (see [Tokens](text-generation/tokens.md)); an audio token already is one, with no number (see [Multimodal models](multimodal-models.md#other-ways-in)). Sound costs 12.5 places a second, whatever is said; in exchange the places hold how the words were said (see [the context window](text-generation/#the-context-window)).
 
 ### Speech out
 
@@ -122,17 +122,17 @@ A model that speaks writes **audio frames** instead of samples: 12 codes per 80 
   * **What a row stands for:** 4 values between −1 and 1, read from four dials of 8, 7, 6 and 6 positions counted like an odometer: row 1507 gives positions 3, 6, 2, 4, so −0.25, 1.00, −0.33, 0.33.
   * **A fixed rule:** never learned and nothing stored per row; the codec decoder computes it at every code, so 1507 always gives the same values.
   * **Why 4 values:** the codec's encoder (LiquidCodec, 74 million weights) learned to describe 80 ms of voice with 12 groups of 4 values, each rounded to a dial position, so each group is a row the model can pick like a word.
-* **D, one turn:** At turn 7, the model reads places 1 to 41 and makes the **final list** at place 41: what should come next (see Inside a model). It is not the row of " Paris" in the token table.
+* **D, one turn:** At turn 7, the model reads places 1 to 41 and makes the **final list** at place 41: what should come next (see [Inside a model](../model/inside-a-model/#from-the-final-list-to-percentages)). It is not the row of " Paris" in the token table.
   * **Who decides text or audio:** llama.cpp, by counting the turns. The model learned the rhythm and only decides when the voice ends, by writing the end frame.
   * **Text turn:** the output table scores 128,000 tokens and the sampler picks one.
   * **Audio turn:** a table splits the final list into 12 lists, and the **depth decoder** gives each slot 2,017 scores, one per row of its codebook. The codebook lists the rows; it picks none.
-  * **Three passes, inside turn 7:** the sampler draws 4 slots, weighted by their scores (temperature 1.0, among the 128 best; see Sampling). Those codes stay fixed, the depth decoder scores the slots still empty, and two more passes fill all 12.
+  * **Three passes, inside turn 7:** the sampler draws 4 slots, weighted by their scores (temperature 1.0, among the 128 best; see [Sampling](text-generation/sampling.md)). Those codes stay fixed, the depth decoder scores the slots still empty, and two more passes fill all 12.
   * **Turn 8:** reads place 42, which holds audio frame 1, and writes audio frame 2 the same way.
 * **E, two ways:**
   * **Read back:** at every later turn, place 42 is read as one list: its 12 codes pick 12 rows of a learned table \[24,204 × 2,048], added up, as a text token picks one row of the token table.
   * **Played:** the 12 codes give 48 values (C), which the codec decoder turns into 80 ms of sound, 24,000 × 0.08 = 1,920 samples. It only converts: the voice and the tone are in the codes the model picked.
 
-A **text-to-speech** model writes audio frames without the text turns: LFM3-Audio-2B does it with another system prompt, and llama.cpp runs a dozen such models (`llama-tts`, or the server's `/v1/audio/speech`). Song models such as YuE2 and MiniMax Music 3 write codes too, then turn them into sound through a flow-matching step close to the diffusion of Image & video.
+A **text-to-speech** model writes audio frames without the text turns: LFM3-Audio-2B does it with another system prompt, and llama.cpp runs a dozen such models (`llama-tts`, or the server's `/v1/audio/speech`). Song models such as YuE2 and MiniMax Music 3 write codes too, then turn them into sound through a flow-matching step close to the diffusion of [Image & video](image-and-video.md).
 
 ### Real-time voice
 

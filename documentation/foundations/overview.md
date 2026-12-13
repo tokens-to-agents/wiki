@@ -82,7 +82,7 @@ The model only writes text; everything an agent does in the world, the harness d
   * [Text generation](inference/text-generation/): tokens, the generation loop and the context window, with [Tokens](inference/text-generation/tokens.md) (pieces of text and the tokenizer), [Sampling](inference/text-generation/sampling.md) (the settings that pick each token), [KV cache](inference/text-generation/kv-cache.md) (the memory of a conversation) and [Reasoning](inference/text-generation/reasoning.md) (thinking tokens before the answer).
   * [Multimodal models](inference/multimodal-models.md): how a picture or a video becomes tokens a language model reads.
   * [Image & video](inference/image-and-video.md): diffusion, the text encoder, the latent space, the diffusion transformer, steps, CFG, the seed and video.
-  * **Audio & speech**: speech-to-text, text-to-speech and real-time voice.
+  * [Audio & speech](inference/audio-and-speech.md): speech-to-text, text-to-speech, audio tokens, codecs and real-time voice.
   * **Serving at scale**: how one GPU answers many users at once, and why APIs bill per token.
 * **Agents**: the harness and the loop that turn a model into an agent.
   * **Context & prompt**: what the model actually reads at each turn.
