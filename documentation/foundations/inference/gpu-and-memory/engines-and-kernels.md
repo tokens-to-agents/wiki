@@ -88,7 +88,7 @@ This is the main reason NVIDIA leads. CUDA has existed since 2007, so nearly all
 | **Image (ComfyUI)**                           | Everything works                         | Works; fp8 files need a 16-bit model or a conversion        | Works, with more setup and fewer guides |
 | **CUDA-only add-ons** (SageAttention, Triton) | Yes                                      | No                                                          | Partly (Triton supports AMD)            |
 
-Text generation is limited mainly by memory bandwidth, where a Mac's large unified memory does well. Image and video generation is limited mainly by raw compute and by CUDA-only add-ons, where NVIDIA cards are much faster.
+Text generation is limited mainly by memory bandwidth (see [two limits](./#two-limits)), where a Mac's large unified memory does well (see [unified memory](./#unified-memory)). Image and video generation is limited mainly by raw compute and by CUDA-only add-ons, where NVIDIA cards are much faster.
 
 <details>
 
@@ -148,7 +148,7 @@ The CPU hands out the work and the GPU does it. The diagram zooms on the band "a
 4. **The scores come back:** The 128,256 scores of the output table go to the CPU, whose sampler picks " Paris" (12366).
 5. **The app shows it:** The text goes to the app, and the next pass starts with " Paris" as the newest token.
 
-One pass takes a few milliseconds, at least the 2.7 ms the 4.92 GB of weights need to come through the pipe; the CPU mostly waits, and only the launches and the 0.5 MB of scores cross the PCIe link between the two (see [where the model lives](./#where-the-model-lives)). In a prefill, the same kernels run on blocks of up to 512 tokens, and `mul_mat` uses the tensor cores (`mmq`) instead of the CUDA cores (`mmvq`).
+One pass takes a few milliseconds, at least the 2.7 ms the 4.92 GB of weights need to come through the pipe (see [two limits](./#two-limits)); the CPU mostly waits, and only the launches and the 0.5 MB of scores cross the PCIe link between the two (see [where the model lives](./#where-the-model-lives)). In a prefill, the same kernels run on blocks of up to 512 tokens, and `mul_mat` uses the tensor cores (`mmq`) instead of the CUDA cores (`mmvq`).
 
 ### Resources
 
