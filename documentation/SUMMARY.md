@@ -62,6 +62,10 @@
 
 ## Society
 
+```yaml
+hidden: true
+```
+
 * [Overview](society/overview.md)
 * [Regulation](society/regulation/README.md)
   * [EU AI Act](society/regulation/eu-ai-act.md)
@@ -74,6 +78,10 @@
 * [Copyright & data](society/copyright-and-data.md)
 
 ## Guides
+
+```yaml
+hidden: true
+```
 
 * [Overview](guides/overview.md)
 * [Set up](guides/set-up/README.md)
