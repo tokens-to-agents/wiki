@@ -46,7 +46,7 @@ Three roles, followed from start-up to one answer: the model's file, the engine 
 
 The letters: **a** the 292 tables, copied once into VRAM; **b** the vocabulary, used at step 4; **c** the architecture, which picks the code run at step 6; **d** each kernel, launched on the chip; **e** the tables and the KV cache, sent (read) from VRAM to the cores at every pass; **f** the keys and values of the new tokens, written into the KV cache at every pass.
 
-The three roles can sit in one program or far apart: Ollama, LM Studio and TextGen are an app and an engine in one program, built on llama.cpp; the ChatGPT and Claude websites are apps whose engine and model run on the provider's servers; ComfyUI holds the window and the architecture's Python code, and PyTorch runs it (see [two software stacks](engines-and-kernels.md#two-software-stacks)). The catalogue is on **Local apps**.
+The three roles can sit in one program or far apart: Ollama, LM Studio and TextGen are an app and an engine in one program, built on llama.cpp; the ChatGPT and Claude websites are apps whose engine and model run on the provider's servers; ComfyUI holds the window and the architecture's Python code, and PyTorch runs it (see [two software stacks](engines-and-kernels.md#two-software-stacks)). A server engine such as vLLM runs one model for many people at once (see [Serving at scale](../serving-at-scale.md)). The catalogue is on **Local apps**.
 
 ### Two software stacks
 

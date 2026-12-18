@@ -83,7 +83,7 @@ The model only writes text; everything an agent does in the world, the harness d
   * [Multimodal models](inference/multimodal-models.md): how a picture or a video becomes tokens a language model reads.
   * [Image & video](inference/image-and-video.md): diffusion, the text encoder, the latent space, the diffusion transformer, steps, CFG, the seed and video.
   * [Audio & speech](inference/audio-and-speech.md): speech-to-text, text-to-speech, audio tokens, codecs and real-time voice.
-  * **Serving at scale**: how one GPU answers many users at once, and why APIs bill per token.
+  * [Serving at scale](inference/serving-at-scale.md): how one GPU answers many users at once, and why APIs bill per token.
 * **Agents**: the harness and the loop that turn a model into an agent.
   * **Context & prompt**: what the model actually reads at each turn.
   * **Tool use**: how a model calls a tool, with its sub-page **MCP**, the standard plug for tools.

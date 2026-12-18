@@ -39,6 +39,7 @@
   * [Multimodal models](foundations/inference/multimodal-models.md)
   * [Image & video](foundations/inference/image-and-video.md)
   * [Audio & Speech](foundations/inference/audio-and-speech.md)
+  * [Serving at scale](foundations/inference/serving-at-scale.md)
 * [Agents](foundations/agents.md)
 * [Limits](foundations/limits.md)
 * [Research frontiers](foundations/research-frontiers.md)

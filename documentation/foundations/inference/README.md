@@ -68,7 +68,7 @@ On a Mac, the GPU and the processor share one **unified memory**, so there is no
 
 For every token, the weights are sent (read) from VRAM to the cores, nearly all of the file, so the speed ceiling is the memory bandwidth divided by the size of the weights: 1,792 GB/s ÷ 4.92 GB = about 364 tokens per second for this example (see [two limits](gpu-and-memory/#two-limits)). Real speed is lower, since the KV cache is read too and the engine has other work. A version twice as small can go up to twice as fast, which is one reason to [quantize](../model/quantization/).
 
-On a server, one GPU answers many users at once. Their tokens are processed together (**batching**), so each step still reads the weights once but writes one token for every user in the batch: the total output grows with the batch, until the GPU's arithmetic, rather than its memory, becomes the limit. This is how a provider spreads the cost of its hardware (see **Serving at scale**).
+On a server, one GPU answers many users at once. Their tokens are processed together (**batching**), so each step still reads the weights once but writes one token for every user in the batch: the total output grows with the batch, until the GPU's arithmetic, or the memory left for every conversation's KV cache, becomes the limit. This is how a provider spreads the cost of its hardware (see [Serving at scale](serving-at-scale.md)).
 
 ### Resources
 

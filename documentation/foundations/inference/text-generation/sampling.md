@@ -159,7 +159,7 @@ The draw is a random choice in the list, weighted by the odds; the **seed** is t
 * **Temperature 0:** No draw, so the seed changes nothing.
 * **Not an image seed:** An image model's seed fills the whole starting noise once, before the first step, instead of feeding a draw at every turn (see [Image & video](../image-and-video.md#the-seed)).
 
-Two outputs can differ for no other reason than the draw, so settings are compared at a fixed seed. Even then, a server may give a slightly different text: batching requests or reusing its cache can change the scores in their last digits, and once one token differs, the rest of the answer follows it (see [no going back](./#no-going-back)).
+Two outputs can differ for no other reason than the draw, so settings are compared at a fixed seed. Even then, a server may give a slightly different text: [batching](../serving-at-scale.md) requests or reusing its cache can change the scores in their last digits, and once one token differs, the rest of the answer follows it (see [no going back](./#no-going-back)).
 
 ### Common symptoms
 
