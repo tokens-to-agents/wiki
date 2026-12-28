@@ -58,7 +58,7 @@ The map has three stages. **Model** is how the model is made, once, by its creat
 
 On a Mac, the GPU has no separate VRAM: it uses the same **unified memory** as the processor. A rented GPU works the same way, with the machine in a data centre instead of on your desk.
 
-**Agents**, every turn of a task. See [Agents](agents/) for the detailed map.
+**Agents**, every task. See [Agents](agents/) for the detailed map.
 
 An **agent** is a model plus the program that runs it, its **harness** (also called the agent app): the harness runs the model in a loop, gives it tools and decides what enters its context. The map shows one agent, the usual case; a **multi-agent** system runs several such loops. The numbers continue those of Inference:
 
@@ -86,7 +86,7 @@ The model only writes text; everything an agent does in the world, the harness d
   * [Serving at scale](inference/serving-at-scale.md): how one GPU answers many users at once, and why APIs bill per token.
 * **Agents**: the harness and the loop that turn a model into an agent.
   * [Harness](agents/harness.md): why a model needs one, every request of one task, its code, what you can change in it, and what counts as an agent.
-  * **Context & prompt**: what the model actually reads for each generation.
+  * [Context & prompt](agents/context-and-prompt.md): what the model actually reads for each generation, who writes it, roles, skills, and what to leave out.
   * **Tool use**: how a model calls a tool, with its sub-page **MCP**, the standard plug for tools.
   * **RAG**: answering from your own documents, with **Embeddings**, the lists of numbers that find them.
   * **Memory**: what an agent keeps when its context fills up, and from one session to the next.

@@ -87,37 +87,38 @@ The diagram opens the harness of the map: the code of `agent.py`, then what each
 
 * **One harness for every tool:** The loop never names the weather. It runs whichever tool the model asked for, from the list in `tools.py`; adding a tool means adding it to that list.
 * **One harness for every task:** What changes from one task to the next is what you give it: instructions, files, tools and permissions.
-* **Full agent apps:** Claude Code, Codex and OpenClaw run the same loop. They add instructions files read at the start (`CLAUDE.md`, `AGENTS.md`), many tools, permission rules and a sandbox, memory, sub-agents, and **compaction**, a summary that replaces the history when the window is nearly full.
+* **Full agent apps:** Claude Code, Codex and OpenClaw run the same loop. They add instructions files read at the start (`CLAUDE.md`, `AGENTS.md`), many tools, permission rules and a sandbox, memory, sub-agents, and **compaction**, a summary that replaces the history when the window is nearly full (see [As the context grows](context-and-prompt.md#as-the-context-grows)).
 * **The API key** travels with each request, outside the context, so the model never reads it.
 
 ### What you can change
 
 You rarely write a harness. You use one that exists and set the parts it opens to you; writing your own, as `agent.py`, makes sense when no app fits the task, and its upkeep is then yours. The table shows where each part is set.
 
-| Part             | When the model reads it                                                         | In Claude, on the web                  | In Claude Code, on your computer                      | In your own script                            |
-| ---------------- | ------------------------------------------------------------------------------- | -------------------------------------- | ----------------------------------------------------- | --------------------------------------------- |
-| **Instructions** | In every request, whole                                                         | Project instructions                   | `CLAUDE.md`                                           | A `system` message at the start of `messages` |
-| **Memory**       | Notes from earlier sessions, added by the harness or looked up with a tool      | Memory, one per project                | Files that Claude Code writes and reads               | A file your code reads and writes             |
-| **Documents**    | Whole while they fit in the window; otherwise only the passages found (**RAG**) | Project files                          | The files of the folder, opened by a tool when needed | What your code reads                          |
-| **Tools**        | Their list in every request, their results when they run                        | Settings: web search, code, connectors | Built-in tools and MCP servers                        | `TOOLS`, in `tools.py`                        |
-| **Permissions**  | Never: the harness applies them                                                 | Settings of each tool                  | Rules: allow, ask or deny                             | The line that asks `[y/n]`                    |
-| **Model**        | It is the reader                                                                | A menu                                 | A menu                                                | `model=` and the provider's address           |
-| **Loop**         | Never                                                                           | Set by the app                         | Set by the app                                        | The `while True`                              |
+| Part             | When the model reads it                                                                                                                  | In Claude, on the web                  | In Claude Code, on your computer                      | In your own script                            |
+| ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------- | ----------------------------------------------------- | --------------------------------------------- |
+| **Instructions** | In every request, whole                                                                                                                  | Project instructions                   | `CLAUDE.md`                                           | A `system` message at the start of `messages` |
+| **Memory**       | Notes from earlier sessions, added by the harness or looked up with a tool                                                               | Memory, one per project                | Files that Claude Code writes and reads               | A file your code reads and writes             |
+| **Documents**    | Whole while they fit in the window; otherwise only the passages found (**RAG**)                                                          | Project files                          | The files of the folder, opened by a tool when needed | What your code reads                          |
+| **Skills**       | Their name and description in every request, their steps when a task fits (see [What a skill is](context-and-prompt.md#what-a-skill-is)) | Settings: skills                       | A folder with a `SKILL.md` file                       | What your code reads                          |
+| **Tools**        | Their list in every request, their results when they run                                                                                 | Settings: web search, code, connectors | Built-in tools and MCP servers                        | `TOOLS`, in `tools.py`                        |
+| **Permissions**  | Never: the harness applies them                                                                                                          | Settings of each tool                  | Rules: allow, ask or deny                             | The line that asks `[y/n]`                    |
+| **Model**        | It is the reader                                                                                                                         | A menu                                 | A menu                                                | `model=` and the provider's address           |
+| **Loop**         | Never                                                                                                                                    | Set by the app                         | Set by the app                                        | The `while True`                              |
 
-* **Instructions, memory or documents:** You write the instructions, and they are always read. The harness writes the memory, from what you did before. Documents are read when a question needs them, unless they are short enough to be added whole. All three reach the model the same way, as text in the context.
+* **Instructions, memory or documents:** You write the instructions, and they are always read. The harness writes the memory, from what you did before. Documents are read when a question needs them, unless they are short enough to be added whole. All three reach the model the same way, as text in the context (see [Always there, or read on demand](context-and-prompt.md#always-there-or-read-on-demand)).
 * **Claude Code and Codex:** The app you install runs on your computer, where it reads your files and runs commands; the model runs on the company's servers. Both also have a version that runs entirely in the cloud. Codex reads its instructions from `AGENTS.md`.
 
 ### What counts as an agent
 
 No definition of an agent is official; what separates the cases is who decides the next step.
 
-<figure><img src="../../.gitbook/assets/4.harness_ai-harness-what-counts_v1.png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../.gitbook/assets/4.harness_ai-harness-what-counts_v2.png" alt=""><figcaption></figcaption></figure>
 
 * **A chat app without tools:** One generation, from your message to the answer; nothing runs but the model. Claude or ChatGPT in a browser become agents when they search the web or run code: the page is only the window you type in, and the harness runs on the company's servers.
 * **A reasoning model:** One generation too: the thinking is text the model writes before its answer, with no tool in between (see [Not an agent](../inference/text-generation/reasoning.md#not-an-agent)).
 * **A workflow:** Code fixes the steps in advance, here a search in your documents, then one generation (see **RAG**). Anthropic calls this a workflow, and calls workflows and agents together agentic systems.
 * **An agent:** The model decides each next step, and the harness loops until a generation writes no tool call.
-* **Agentic:** The adjective of agent. It says how much the model decides the steps, from a little to all of them, and it applies to one agent as well as to several. Andrew Ng made it popular in 2024, to avoid sorting every system into agent or not agent.
+* **Agentic:** The adjective of agent: able to choose and take its own steps toward a goal, without being told each one. It is a matter of degree, from a few steps left to the model to all of them, and it applies to one agent as well as to several. Andrew Ng made it popular in 2024, to avoid sorting every system into agent or not agent.
 * **Several agents:** One agent's tool call starts another agent, with its own loop and context; only its final text comes back (see **Multi-agent**).
 
 A voice agent runs the same loop with speech at both ends (see [Audio & speech](../inference/audio-and-speech.md)). The experts of a [mixture of experts](../model/inside-a-model/mixture-of-experts.md) are parts of one layer of one model, not agents.

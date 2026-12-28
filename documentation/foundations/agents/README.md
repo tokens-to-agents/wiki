@@ -38,7 +38,7 @@ Each box with a coloured title is one page of this section, placed where it acts
 
 One question goes through the agent in seven steps:
 
-1. **Question:** The harness writes your question in the context, after the **system prompt** (the harness's own instructions to the model) and the list of tools the model may call (see **Context & prompt**).
+1. **Question:** The harness writes your question in the context, after the **system prompt** (the first message, where the harness puts its instructions and yours) and the list of tools the model may call (see [Context & prompt](context-and-prompt.md)).
 2. **Request:** The harness sends the whole context to the model, every time round: the model keeps nothing from one generation to the next.
 3. **Generation:** The model reads the context and writes text, as in [Inference](../inference/).
 4. **Tool call or answer?** The harness reads that text. An answer goes to step 7.
