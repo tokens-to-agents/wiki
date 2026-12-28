@@ -50,16 +50,18 @@ The three roles can sit in one program or far apart: Ollama, LM Studio and TextG
 
 ### Two software stacks
 
-Between the app you use and the GPU sit two layers of software: an **engine** that does the model's math, and a vendor **GPU toolkit** that runs it on the chip. Local AI tools use one of two engine families, shown in yellow (llama.cpp) and violet (PyTorch); the hatched boxes are the vendors' toolkits and chips.
+Between the app you use and the GPU sit two layers of software: an **engine** that does the model's math, and a vendor **GPU toolkit** that runs it on the chip. There are two engine families, shown in yellow (llama.cpp) and violet (PyTorch), on your computer as on servers; the hatched boxes are the vendors' toolkits and chips.
 
-<figure><img src="../../../.gitbook/assets/1.engines-and-kernels_ai-engines-software-stack_v1.png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/1.engines-and-kernels_ai-engines-software-stack_v2.png" alt=""><figcaption></figcaption></figure>
 
-* **llama.cpp (+ ggml):** One compiled C/C++ program that ships its own GPU code for CUDA, Metal, ROCm and Vulkan. It runs text models, which all share the same structure (a stack of identical layers), so one compact engine covers nearly all of them.
-* **PyTorch:** A [Python library](https://pytorch.org) used by almost all AI research. Python describes the steps; the heavy math runs in C++ and CUDA code underneath. Image and video pipelines combine several models that change with every release, and they arrive as PyTorch code, so ComfyUI and Wan2GP run that code directly.
+* **llama.cpp (+ ggml):** The engine Georgi Gerganov started in March 2023, to run the first Llama on a laptop; the name comes from Meta's model, but Meta did not make it. It is one compiled C/C++ program that ships its own GPU code for CUDA, Metal, ROCm and Vulkan. It runs text models, which all share the same structure (a stack of identical layers), so one compact engine covers nearly all of them.
+* **Ollama, LM Studio, TextGen:** Apps, not engines: they download the model, give you a window or a command, and hand the math to llama.cpp.
+* **PyTorch:** A [Python library](https://pytorch.org) started at Facebook in 2016 and used by almost all AI research. Python describes the steps; the heavy math runs in C++ and CUDA code underneath. Image and video pipelines combine several models that change with every release, and they arrive as PyTorch code, so ComfyUI and Wan2GP run that code directly.
+* **vLLM, SGLang:** Engines built on PyTorch for servers, where many people share the same GPUs (see Serving at scale). [vLLM](https://github.com/vllm-project/vllm) comes from UC Berkeley (2023), [SGLang](https://github.com/sgl-project/sglang) from LMSYS (2024).
 * **The model:** A `.gguf` file for llama.cpp; `.safetensors` files for PyTorch, whose architecture comes as Python code in the app (ComfyUI) or in a library (Hugging Face Transformers, Diffusers). Neither file runs anything when it is loaded.
 * **Python:** The language of the tools and scripts, not the part that computes. A slow Python tool is rarely slow because of Python.
-* **TensorFlow, JAX:** Google's frameworks, at PyTorch's level. They are rare in local AI tools today; Hugging Face's Transformers library dropped TensorFlow and Flax in version 5 to focus on PyTorch.
-* **MLX:** Apple's own framework, Metal only. [LM Studio](https://lmstudio.ai) uses it as a second engine on Macs.
+* **TensorFlow, JAX:** Google's frameworks, at PyTorch's level. JAX trains large models, at Google and at [other labs](https://developers.googleblog.com/building-production-ai-on-google-cloud-tpus-with-jax/). Both are rare in local AI tools today; Hugging Face's Transformers library dropped TensorFlow and Flax in version 5 to focus on PyTorch.
+* **MLX:** Apple's own framework, Metal only. [LM Studio](https://lmstudio.ai) and Ollama use it as a second engine on Macs.
 
 The split follows the tools, not the task: PyTorch also runs text models, and projects such as stable-diffusion.cpp run image models on ggml. The engine never changes the model: a version runs in any engine that reads its format and knows its architecture (step 2 on the [Inference](../) map). Some engines, such as [ZML](https://github.com/zml/zml), compile one model for chips of several makers from a single code base, to escape the dependence on one toolkit.
 

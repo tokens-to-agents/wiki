@@ -1,5 +1,4 @@
 ---
-icon: grid-4
 layout:
   width: default
   title:
@@ -22,5 +21,5 @@ layout:
     visible: true
 ---
 
-# Agents
+# Context & prompt
 

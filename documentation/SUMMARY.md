@@ -40,7 +40,9 @@
   * [Image & video](foundations/inference/image-and-video.md)
   * [Audio & Speech](foundations/inference/audio-and-speech.md)
   * [Serving at scale](foundations/inference/serving-at-scale.md)
-* [Agents](foundations/agents.md)
+* [Agents](foundations/agents/README.md)
+  * [Harness](foundations/agents/harness.md)
+  * [Context & prompt](foundations/agents/context-and-prompt.md)
 * [Limits](foundations/limits.md)
 * [Research frontiers](foundations/research-frontiers.md)
 
