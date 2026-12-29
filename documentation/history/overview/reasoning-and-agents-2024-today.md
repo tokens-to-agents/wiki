@@ -43,14 +43,14 @@ On 20 January 2025, the Chinese lab DeepSeek released R1, a reasoning model with
 
 #### From answering to acting
 
-An **agent** is a model that uses [tools](../../foundations/agents/tool-use.md) in a loop: it reads a file, runs code or clicks on a screen, looks at the result, and decides the next step. The diagram shows the steps that took models from answering to acting.
+An **agent** is a model that uses [tools](../../foundations/agents/tool-use/) in a loop: it reads a file, runs code or clicks on a screen, looks at the result, and decides the next step. The diagram shows the steps that took models from answering to acting.
 
 <figure><img src="../../.gitbook/assets/1_reasoning-and-agents_ai-reasoning-agents-chat-to-agent_v1.png" alt=""><figcaption></figcaption></figure>
 
 1. **Chat (November 2022):** The model answers in text; the person does everything else.
 2. **Agent experiments (March 2023):** AutoGPT, an open-source script, split a goal into sub-tasks and looped a model over them.
 3. **Using a screen (October 2024 to January 2025):** Anthropic's Claude learned to read screenshots and move the mouse and keyboard, like a person in front of a computer. In January 2025, OpenAI's Operator did the same inside a web browser, carrying out web tasks for its user.
-4. **One standard plug (November 2024):** Anthropic published the Model Context Protocol (**MCP**), one way for any app to connect a model to tools and data. In December 2025 it was given, with OpenAI's AGENTS.md and Block's goose, to the new Agentic AI Foundation of the Linux Foundation.
+4. **One standard plug (November 2024):** Anthropic published the Model Context Protocol ([MCP](../../foundations/agents/tool-use/mcp.md)), one way for any app to connect a model to tools and data. In December 2025 it was given, with OpenAI's AGENTS.md and Block's goose, to the new Agentic AI Foundation of the Linux Foundation.
 5. **Coding agents (2025):** Claude Code (preview in February, generally available in May) and OpenAI's Codex (preview in May) edit the files of a project, run its tests and fix their own errors; a Codex task typically takes 1 to 30 minutes. In February 2025, Andrej Karpathy named the practice of letting the model write the code "vibe coding".
 6. **Personal agents (January 2026):** OpenClaw, an open-source agent first released in November 2025 and renamed in January 2026, runs on the user's own machine, takes orders from messaging apps such as Telegram, and learns skills written as text files. Its creator joined OpenAI in February 2026, and a foundation now looks after the project.
 

@@ -43,7 +43,8 @@
 * [Agents](foundations/agents/README.md)
   * [Harness](foundations/agents/harness.md)
   * [Context & prompt](foundations/agents/context-and-prompt.md)
-  * [Tool use](foundations/agents/tool-use.md)
+  * [Tool use](foundations/agents/tool-use/README.md)
+    * [MCP](foundations/agents/tool-use/mcp.md)
 * [Limits](foundations/limits.md)
 * [Research frontiers](foundations/research-frontiers.md)
 

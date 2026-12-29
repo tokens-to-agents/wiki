@@ -87,7 +87,7 @@ The model only writes text; everything an agent does in the world, the harness d
 * **Agents**: the harness and the loop that turn a model into an agent.
   * [Harness](agents/harness.md): why a model needs one, every request of one task, its code, what you can change in it, and what counts as an agent.
   * [Context & prompt](agents/context-and-prompt.md): what the model actually reads for each generation, who writes it, roles, skills, and what to leave out.
-  * [Tool use](agents/tool-use.md): what a tool is, what tools can do, how the model chooses and writes a call, and who allows it, with its sub-page **MCP**, the standard plug for tools.
+  * [Tool use](agents/tool-use/): what a tool is, what tools can do, how the model chooses and writes a call, and who allows it, with its sub-page [MCP](agents/tool-use/mcp.md), the standard plug for tools made by others.
   * **RAG**: answering from your own documents, with **Embeddings**, the lists of numbers that find them.
   * **Memory**: what an agent keeps when its context fills up, and from one session to the next.
   * **Multi-agent**: an agent that hands parts of a task to other agents.

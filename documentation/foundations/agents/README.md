@@ -42,7 +42,7 @@ One question goes through the agent in seven steps:
 2. **Request:** The harness sends the whole context to the model, every time round: the model keeps nothing from one generation to the next.
 3. **Generation:** The model reads the context and writes text, as in [Inference](../inference/).
 4. **Tool call or answer?** The harness reads that text. An answer goes to step 7.
-5. **Tool:** For a tool call, the harness checks that it is allowed, by a rule you set or by asking you, then runs the tool (see [Tool use](tool-use.md)). Here a function asks a weather service.
+5. **Tool:** For a tool call, the harness checks that it is allowed, by a rule you set or by asking you, then runs the tool (see [Tool use](tool-use/)). Here a function asks a weather service.
 6. **Result:** The harness writes the result in the context, and the loop goes back to step 2.
 7. **Answer:** With no tool call in the text, the loop ends and the app shows you the answer.
 
@@ -50,7 +50,7 @@ The violet zone is the **harness**. It holds two of the pages, Context & prompt 
 
 The other pages join the loop when a task needs them:
 
-* **MCP:** The Model Context Protocol, an open standard published by [Anthropic in November 2024](https://www.anthropic.com/news/model-context-protocol). A server offers its tools through it, and any harness can plug into them (see **MCP**).
+* **MCP:** The Model Context Protocol, an open standard published by [Anthropic in November 2024](https://www.anthropic.com/news/model-context-protocol). A server offers its tools through it, and any harness can plug into them (see [MCP](tool-use/mcp.md)).
 * **Multi-agent:** A tool can also be another agent, with its own model, harness, loop and context. One agent shares out the work, and only the final text of each comes back (see **Multi-agent**).
 * **Memory:** Notes kept from one session to the next, like the memory of Claude or ChatGPT. The harness reads them when a session starts and writes them when something is worth keeping (see **Memory**). The model's weights never change.
 * **RAG:** Your documents, cut into passages. The question goes out to the search, which compares lists of numbers, the **embeddings**; the passages closest in meaning come back into the context (see **RAG** and **Embeddings**).
