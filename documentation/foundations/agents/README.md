@@ -42,7 +42,7 @@ One question goes through the agent in seven steps:
 2. **Request:** The harness sends the whole context to the model, every time round: the model keeps nothing from one generation to the next.
 3. **Generation:** The model reads the context and writes text, as in [Inference](../inference/).
 4. **Tool call or answer?** The harness reads that text. An answer goes to step 7.
-5. **Tool:** For a tool call, the harness checks that it is allowed, by a rule you set or by asking you, then runs the tool (see **Tool use**). Here a function asks a weather service.
+5. **Tool:** For a tool call, the harness checks that it is allowed, by a rule you set or by asking you, then runs the tool (see [Tool use](tool-use.md)). Here a function asks a weather service.
 6. **Result:** The harness writes the result in the context, and the loop goes back to step 2.
 7. **Answer:** With no tool call in the text, the loop ends and the app shows you the answer.
 

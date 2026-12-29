@@ -110,7 +110,7 @@ A reasoning model writes its thinking and its answer in one generation, reading 
 * **B, an agent:** A generation is one run of the loop, from the prompt to the end token. The model writes a tool call, from `<tool_call>` (248058) to `</tool_call>` (248059), then its end token, and the generation is over. The app, the agent's **harness** (also called the agent app), runs the tool, adds the result to the window and calls the model again. Reasoning models think between tool calls: Qwen3.5's template keeps the thinking written since your last message across them and drops it at your next one. The result is text that neither you nor the app wrote (see **Agent security**).
 * **C, not delegating:** Delegating hands a task to a separate worker that reports back. In an agent, that worker is a sub-agent: another run of the loop with its own window, whose final text alone comes back (see **Multi-agent**). Thinking has no second worker and no second window: it is a draft that the model writes and reads in one window, in one generation.
 
-Agents came first: AutoGPT looped a model over sub-tasks in March 2023, eighteen months before o1, and today's agents run on reasoning models that think between their tool calls. The loop is drawn on [Agents](../../agents/), and [Harness](../../agents/harness.md) follows it request by request (see also **Tool use**).
+Agents came first: AutoGPT looped a model over sub-tasks in March 2023, eighteen months before o1, and today's agents run on reasoning models that think between their tool calls. The loop is drawn on [Agents](../../agents/), and [Harness](../../agents/harness.md) follows it request by request (see also [Tool use](../../agents/tool-use.md)).
 
 ### Resources
 

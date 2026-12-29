@@ -51,8 +51,8 @@ The context is one text, and several people and programs write it. The diagram s
    * **1a, the date:** Added by the **chat template**, on the provider's server. Without it, the model cannot know what "today" is.
    * **1b, the instructions:** Yours, written once for every task.
    * **1c, the memory:** Notes from earlier sessions, written by the model and kept in a file by the harness.
-   * **1d, the skills:** The name of a how-to for expense reports, there in case it is needed. This question does not need it (see [What a skill is](context-and-prompt.md#what-a-skill-is)).
-   * **1e, the list of tools:** What each tool does and which arguments it takes, written by its maker. It is the longest piece, 476 tokens for four small tools, two of which will be used.
+   * **1d, the skills:** The name and description of a how-to for expense reports, there in case it is needed. This question does not need it (see [What a skill is](context-and-prompt.md#what-a-skill-is)).
+   * **1e, the list of tools:** The name of each tool, what it does and which arguments it takes, written by its maker. It is the longest piece, 476 tokens for four small tools, two of which will be used.
 2. **The user prompt:** 11 tokens out of the 573 of the first request.
 3. **The agenda:** The question speaks of a meeting and the list of tools speaks of `agenda.md`, so the model asks for that file (**3a**), and the harness adds its text (**3b**).
 4. **The weather:** The meeting is in Paris, so the model asks for the weather there (**4a**), and the result is added (**4b**).
@@ -90,7 +90,7 @@ What comes later takes one more run: the model asks for it with a tool call, the
 * **Instructions:** All the file, always. They suit what is true for every task: the format, the language, where things are. `CLAUDE.md` and `AGENTS.md` are such files, and the instructions of a project in Claude work the same way.
 * **Memory:** Its **index** at the start, a table of contents: a short fact is written in it, a long note has one line that gives its file. If the question is about the way to go, the model asks for `cycling.md`, as for any file. Claude Code works this way; other apps add everything, or only the notes that fit your message, as Claude on the web does (see **Memory**).
 * **Skills:** Their names and descriptions at the start; the steps when a task needs them (next section).
-* **Tools:** What each one does at the start; the result of a call, such as "14 °C, light rain", each time the model calls one. With many tools, a harness can keep only the names and bring a description when it is needed (see **Tool use**).
+* **Tools:** The name of each one and what it does, at the start; the result of a call, such as "14 °C, light rain", each time the model calls one. With many tools, a harness can keep only the names and bring a description when it is needed (see [How the model chooses](tool-use.md#how-the-model-chooses)).
 * **Documents:** Nothing at the start, or the whole file when it is short. Later, one of two ways: the model asks for a file by its name, or, when it cannot know where the answer is, a search finds the passages. Only the search is **RAG**. The model can ask for it with a tool call, or the harness can run it before the first run.
 * **A project in Claude:** Its files are put in whole while they fit in the window. When they no longer do, Claude gets a tool that searches them and brings back the passages found.
 
@@ -100,7 +100,7 @@ The bar at the bottom is the example session of Claude Code's documentation: 7,8
 
 A **skill** is a folder with a text file, `SKILL.md`, that explains how to do one kind of task. The diagram follows another request to the same agent, "Fill in my expense report for last week."
 
-<figure><img src="../../.gitbook/assets/4.context-and-prompt_ai-context-skill_v1.png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../.gitbook/assets/4.context-and-prompt_ai-context-skill_v2.png" alt=""><figcaption></figcaption></figure>
 
 1. **The description** is in every request: "fill in an expense report".
 2. **The model asks for the skill.** It reads the same words in your request and in the description, and calls `read_file`. No search and no program decides for it. You can also call a skill by its name (`/expenses` in Claude Code).
@@ -122,13 +122,14 @@ A skill found online is text and programs written by a stranger, which the agent
 
 Each result and each answer stays in the context, and every generation reads it all again. The diagram follows a longer task, a bug to fix in a few files.
 
-<figure><img src="../../.gitbook/assets/5.context-and-prompt_ai-context-grows_v1.png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../.gitbook/assets/5.context-and-prompt_ai-context-grows_v2.png" alt=""><figcaption></figcaption></figure>
 
 * **What fills it:** Mostly what the tools bring back, here 9,590 of the 11,835 tokens added by the first task. Of the 2,200 the model wrote, 400 are the answer you read; the rest is its work, calls and edits.
 * **The sub-agent (1 to 4):** For the second question, the model writes a tool call. The tool is "start a **sub-agent**", a second agent with an empty context, and its argument is the research to do. The sub-agent uses 9,890 tokens to read files, only its report of 420 tokens comes back, and the model answers you (see **Multi-agent**).
 * **Going on without a question (5):** In Claude Code, your next message can also be a command or a skill. `! python app.py` runs your program, and the error it prints joins the context; since June 2026, the model [answers it](https://code.claude.com/docs/en/whats-new/2026-w26) without waiting for a question. `/` with a name calls a skill, and its steps join the context.
 * **Compaction:** When the window is nearly full, or when you ask for it, the harness has the conversation summed up and goes on from the summary. The instructions are read again from their file; something you said only in the conversation can be lost, so a lasting rule goes in the instructions.
 * **The order:** The provider can use again what it has already computed, up to the first word that changes; all that follows is computed again (see [KV cache](../inference/text-generation/kv-cache.md)). What never changes goes first, the time and the user prompt last. Cached tokens also cost less (see [the shared cache](../inference/serving-at-scale.md#the-shared-cache)).
+* **What if the start changes?** In Claude Code, almost nothing changes it: what is new is added at the end, and a correction in `CLAUDE.md` waits for the next conversation. Only another model, or a new tool in a harness without [tool search](tool-use.md#how-the-model-chooses), makes the provider [compute everything again](https://code.claude.com/docs/en/prompt-caching).
 * **Longer is not better:** Chroma tested 18 models in July 2025: the longer the text, the less reliably they used it, even on simple tasks. Fitting in the window does not mean being well used.
 * **Keeping it short:** Start a new conversation for a new task, keep long guides in skills or files, give a large search to a sub-agent, and compact with a word on what to keep.
 

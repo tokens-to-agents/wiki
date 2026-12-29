@@ -43,7 +43,7 @@ On 20 January 2025, the Chinese lab DeepSeek released R1, a reasoning model with
 
 #### From answering to acting
 
-An **agent** is a model that uses tools in a loop: it reads a file, runs code or clicks on a screen, looks at the result, and decides the next step. The diagram shows the steps that took models from answering to acting.
+An **agent** is a model that uses [tools](../../foundations/agents/tool-use.md) in a loop: it reads a file, runs code or clicks on a screen, looks at the result, and decides the next step. The diagram shows the steps that took models from answering to acting.
 
 <figure><img src="../../.gitbook/assets/1_reasoning-and-agents_ai-reasoning-agents-chat-to-agent_v1.png" alt=""><figcaption></figcaption></figure>
 
