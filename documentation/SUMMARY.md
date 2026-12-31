@@ -53,6 +53,10 @@
 
 ## Models
 
+```yaml
+hidden: true
+```
+
 * [Overview](models/overview.md)
 * [Comparing models](models/comparing-models/README.md)
   * [Families & names](models/comparing-models/families-and-names.md)

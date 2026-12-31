@@ -88,12 +88,12 @@ What comes later takes one more run: the model asks for it with a tool call, the
 <figure><img src="../../.gitbook/assets/3.context-and-prompt_ai-context-when_v1.png" alt=""><figcaption></figcaption></figure>
 
 * **Instructions:** All the file, always. They suit what is true for every task: the format, the language, where things are. `CLAUDE.md` and `AGENTS.md` are such files, and the instructions of a project in Claude work the same way.
-* **Memory:** Its **index** at the start, a table of contents: a short fact is written in it, a long note has one line that gives its file. If the question is about the way to go, the model asks for `cycling.md`, as for any file. Claude Code works this way; other apps add everything, or only the notes that fit your message, as Claude on the web does (see **Memory**).
+* **Memory:** Its **index** at the start, a table of contents: a short fact is written in it, a long note has one line that gives its file. If the question is about the way to go, the model asks for `cycling.md`, as for any file. Claude Code works this way, with one file for each note; other apps add everything, or only the notes that fit your message, as Claude on the web does (see [How the memory comes back](memory.md#how-the-memory-comes-back)).
 * **Skills:** Their names and descriptions at the start; the steps when a task needs them (next section).
 * **Tools:** The name of each one and what it does, at the start; the result of a call, such as "14 °C, light rain", each time the model calls one. With many tools, a harness can keep only the names and bring a description when it is needed (see [How the model chooses](tool-use/#how-the-model-chooses)).
 * **Documents:** Nothing at the start, or the whole file when it is short. Later, one of two ways: the model asks for a file by its name, or, when it cannot know where the answer is, a search finds the passages. Only the search is [RAG](rag/). The model can ask for it with a tool call, or the harness can run it before the first run.
 * **A project in Claude:** Its files are put in whole while they fit in the window. When they no longer do, Claude gets a tool that searches them and brings back the passages found.
-* **A second brain:** A folder of notes, often opened with Obsidian, that you and your agent read and write. It is not one more mechanism: one line in the instructions says where the folder is, and the agent opens the notes by their names, as any document. It becomes RAG only if a search by meaning finds the passages (see **Memory**).
+* **A second brain:** A folder of notes, often opened with Obsidian, that you and your agent read and write. It is not one more mechanism: one line in the instructions says where the folder is, and the agent opens the notes by their names, as any document. It becomes RAG only if a search by meaning finds the passages (see [The second brain](memory.md#the-second-brain)).
 
 The bar at the bottom is the example session of Claude Code's documentation: 7,850 tokens are there before the first user prompt, which has 45. In a window of 8,192 places, almost nothing would be left: a small window is enough for a chat, not for an agent.
 
@@ -101,7 +101,7 @@ The bar at the bottom is the example session of Claude Code's documentation: 7,8
 
 A **skill** is a folder with a text file, `SKILL.md`, that explains how to do one kind of task. The diagram follows another request to the same agent, "Fill in my expense report for last week."
 
-<figure><img src="../../.gitbook/assets/4.context-and-prompt_ai-context-skill_v2.png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../.gitbook/assets/4.context-and-prompt_ai-context-skill_v3.png" alt=""><figcaption></figcaption></figure>
 
 1. **The description** is in every request: "fill in an expense report".
 2. **The model asks for the skill.** It reads the same words in your request and in the description, and calls `read_file`. No search and no program decides for it. You can also call a skill by its name (`/expenses` in Claude Code).
