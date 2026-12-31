@@ -53,7 +53,7 @@ The other pages join the loop when a task needs them:
 * **MCP:** The Model Context Protocol, an open standard published by [Anthropic in November 2024](https://www.anthropic.com/news/model-context-protocol). A server offers its tools through it, and any harness can plug into them (see [MCP](tool-use/mcp.md)).
 * **Multi-agent:** A tool can also be another agent, with its own model, harness, loop and context. One agent shares out the work, and only the final text of each comes back (see **Multi-agent**).
 * **Memory:** Notes kept from one session to the next, like the memory of Claude or ChatGPT. The harness reads them when a session starts and writes them when something is worth keeping (see **Memory**). The model's weights never change.
-* **RAG:** Your documents, cut into passages. The question goes out to the search, which compares lists of numbers, the **embeddings**; the passages closest in meaning come back into the context (see **RAG** and **Embeddings**).
+* **RAG:** Your documents, cut into passages. The question goes out to the search, which compares lists of numbers, the **embeddings**; the passages closest in meaning come back into the context (see [RAG](rag/) and [Embeddings](rag/embeddings.md)).
 * **Agent security:** A result is text that neither you nor the harness wrote. A web page or an email can hold orders that steer the next generation (see **Agent security**).
 
 The "or" boxes show where the two main parts run:

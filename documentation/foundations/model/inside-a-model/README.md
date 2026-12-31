@@ -69,6 +69,7 @@ A version is like a spreadsheet workbook: a short description of the design (the
 * **Layer (block):** The network is a stack of 32 identical layers, also called blocks: `blk.0` to `blk.31` in a `.gguf`, `model.layers.0` to `model.layers.31` in a `.safetensors` file. Each layer holds the same 9 tensors with different values.
 * **Width (hidden size):** 4096 neurons per layer. Meta's designers chose it before training, like the number of layers; training only fills in the values. Llama 3.1 70B is wider (8192). Every version of Llama 3.1 8B has the same width and the same tensor shapes.
 * **Token vs parameter:** A token is a piece of text from the model's fixed vocabulary; training texts, your prompt and the model's answers are all cut into tokens. While the model reads a token, it copies the token's row of the token table (the embedding table): a list of 4096 numbers, its **embedding**, which the layers then rework. Only the weights are stored in the file; the lists are computed as the model runs and then discarded.
+* **Embedding, two meanings:** Here, it is the list of one token, copied from the token table. In a document search, it is the list of a whole passage, made by another model and kept to be compared with questions (see [Embeddings](../../agents/rag/embeddings.md)).
 * **No stored content:** The files hold no sentences, pictures or database. The only words in them are the metadata and the vocabulary.
 
 ### How the tables connect
