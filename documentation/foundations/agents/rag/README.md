@@ -158,7 +158,7 @@ RAG is one way among others, and they combine.
 | **A database or a service**          | The model calls a tool that asks for the exact value (see [MCP](../tool-use/mcp.md))                                   | Stocks, prices, orders, the state of a machine | One tool for each source                                          |
 | **Fine-tuning**                      | The weights change, or a [LoRA](../../model/lora.md) is added to them                                                  | A style, a format, a kind of task              | Facts are learned badly, and no source can be named               |
 
-* **CAG (cache-augmented generation)** is not a new kind of search: it removes the search. The [paper that named it](https://arxiv.org/abs/2412.15605) (December 2024) proposes it for a limited set of documents. A provider's prompt caching gives the same gain.
+* **CAG (cache-augmented generation)** is not a new kind of search: it removes the search. The [paper that named it](https://arxiv.org/abs/2412.15605) (December 2024) proposes it for a limited set of documents. A provider's [prompt caching](../../inference/serving-at-scale.md#the-shared-cache) gives the same gain.
 * **How much to paste:** Anthropic's advice in 2024 was to paste everything [under about 200,000 tokens](https://www.anthropic.com/engineering/contextual-retrieval), or 500 pages. This is a maximum to test, not a guarantee.
 * **Facts:** A [Microsoft study](https://arxiv.org/abs/2312.05934) of three small models (2024) found RAG better than fine-tuning in nearly all its tests.
 
