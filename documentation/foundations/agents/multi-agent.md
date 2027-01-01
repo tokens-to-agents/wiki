@@ -77,7 +77,7 @@ A lead with its sub-agents is one of four ways to make agents work together.
 
 **What is not multi-agent:** The experts of a [mixture of experts](../model/inside-a-model/mixture-of-experts.md) are tables inside one model. The thinking of a model is a draft in the same context (see [Not an agent](../inference/text-generation/reasoning.md#not-an-agent)). A role ("You are a lawyer") or a [skill](context-and-prompt.md#what-a-skill-is) is more text in the same context.
 
-A report is also text that the lead reads and can obey. If a web page has deceived a sub-agent, its report can carry the order to the lead (see **Agent security**).
+A report is also text that the lead reads and can obey. If a web page has deceived a sub-agent, its report can carry the order to the lead (see [Agent security](agent-security.md)).
 
 ### Resources
 

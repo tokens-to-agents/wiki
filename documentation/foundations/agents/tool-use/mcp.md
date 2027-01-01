@@ -91,7 +91,7 @@ A server is only a program that waits for questions and answers them. The one of
 * **What to do:** Take the server made by the service itself, give it only the tools and the rights you need, and keep an ask rule for what sends, pays or deletes. The [official list](https://registry.modelcontextprotocol.io), the MCP Registry, checks the name of the author, and nobody has read the code for you.
 * **Reading the code:** When it is public, read it, or have it read. On your computer, the file that you downloaded is the one that runs; the page on GitHub can differ. At a company, nothing proves that the public code is the one that runs, and a server can change its tools at any time.
 
-See **Agent security** for these attacks and the defences.
+See [What you install](../agent-security.md#what-you-install-and-the-pass), and the pass for these attacks and the defences.
 
 ### What a server can offer
 

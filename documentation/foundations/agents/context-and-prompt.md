@@ -75,7 +75,7 @@ A model reads one text, from the first token to the last. The harness sends sepa
 * **The markers:** Special tokens that say who speaks and where a message ends (see [Tokens](../inference/text-generation/tokens.md)). The template writes them, except the last one: the model writes its text, then the marker that closes it.
 * **What differs between the two models:** The markers, and the place of the list of tools, inside the user message for Llama 3.1 and in the system prompt for Qwen3.5. The words of the messages are the same. The template can also switch thinking on or off (see [Thinking on or off](../inference/text-generation/reasoning.md#thinking-on-or-off)).
 * **Why markers:** A model only continues a text. If the text stops inside your message, it continues your message, as if it were you; if it stops after `assistant`, what it continues is an answer. With the markers of another model, it answers badly or does not stop.
-* **When two texts disagree:** Models are trained to follow the system prompt first, then you, and to treat a result as information. OpenAI calls this the instruction hierarchy. It is a habit, not a lock: a web page that says "ignore your instructions" is sometimes obeyed (see **Agent security**).
+* **When two texts disagree:** Models are trained to follow the system prompt first, then you, and to treat a result as information. OpenAI calls this the instruction hierarchy. It is a habit, not a lock: a web page that says "ignore your instructions" is sometimes obeyed (see [An attack, step by step](agent-security.md#an-attack-step-by-step)).
 
 A rule that must never be broken belongs in the harness, as a permission that blocks the tool, and not in the text (see [What you can change](harness.md#what-you-can-change)).
 
@@ -117,7 +117,7 @@ A **skill** is a folder with a text file, `SKILL.md`, that explains how to do on
 * **Does it help:** On the 87 tasks of [SkillsBench](https://neurips.cc/virtual/2026/loc/atlanta/poster/139353) (NeurIPS 2026), agents with skills written by experts got 50.5 % right, against 33.9 % without. In the [first version of the study](https://arxiv.org/abs/2602.12670), skills that models wrote for themselves brought nothing on average. A skill is worth writing for what the model cannot know: how your company, your files or your tools work.
 * **What is new:** The format more than the idea. Anthropic launched skills in October 2025 and made the format an [open standard](https://agentskills.io/specification) in December; Codex, Gemini CLI and Cursor read the same folders.
 
-A skill found online is text and programs written by a stranger, which the agent will follow and run (see **Agent security**).
+A skill found online is text and programs written by a stranger, which the agent will follow and run (see [What you install, and the pass](agent-security.md#what-you-install-and-the-pass)).
 
 ### As the context grows
 

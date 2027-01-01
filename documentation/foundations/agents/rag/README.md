@@ -131,7 +131,7 @@ RAG reduces invented answers; it does not remove them. Each step can fail, and t
 
 <figure><img src="../../../.gitbook/assets/5.rag_ai-rag-breaks_v1.png" alt=""><figcaption></figcaption></figure>
 
-* **A document gives orders** (security): In [PoisonedRAG](https://www.usenix.org/conference/usenixsecurity25/presentation/zou-poisonedrag) (2025), five texts added to a base of millions were enough to choose the answer to a question nine times out of ten. If other people can write in the documents, do not give this agent a tool that sends emails or messages (see **Agent security**).
+* **A document gives orders** (security): In [PoisonedRAG](https://www.usenix.org/conference/usenixsecurity25/presentation/zou-poisonedrag) (2025), five texts added to a base of millions were enough to choose the answer to a question nine times out of ten. If other people can write in the documents, do not give this agent a tool that sends emails or messages (see [Agent security](../agent-security.md)).
 * **The answer is cut in two:** Cut by paragraph, with the title. If a paragraph is too long, repeat a sentence (the overlap), add the passages around, or let the model open the whole file.
 * **The store is out of date:** Index a file again as soon as it changes, and delete its old rows.
 * **The right passage is not found:** Asked in French, a model trained on English brings the trains first, with 0.08. With a multilingual model, Montmartre comes first, with 0.58. Files in several languages can stay together, without a translation.

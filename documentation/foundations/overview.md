@@ -91,7 +91,7 @@ The model only writes text; everything an agent does in the world, the harness d
   * [RAG](agents/rag/): answering from your own documents, when a search is needed and how it works, with its sub-page [Embeddings](agents/rag/embeddings.md), the lists of numbers that compare meanings.
   * [Memory](agents/memory.md): what an agent keeps when its context fills up and from one chat to the next, how this memory comes back, and what a second brain is.
   * [Multi-agent](agents/multi-agent.md): an agent that hands parts of a task to other agents, when it helps, and what it costs.
-  * **Agent security**: prompt injection, and the permissions and sandboxes that limit it.
+  * [Agent security](agents/agent-security.md): how a hidden instruction turns an agent against you, every way in and out, and what stops it.
 * **Limits**: hallucinations, knowledge cutoff and the other limits of today's models, each linked to its cause.
 * **Research frontiers**: what research is working on next.
 * [Glossary](../glossary.md): every term of the section, with its other names (parameter and weight, VRAM and GPU memory…).

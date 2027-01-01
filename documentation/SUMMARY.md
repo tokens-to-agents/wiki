@@ -49,6 +49,7 @@
     * [Embeddings](foundations/agents/rag/embeddings.md)
   * [Memory](foundations/agents/memory.md)
   * [Multi-agent](foundations/agents/multi-agent.md)
+  * [Agent security](foundations/agents/agent-security.md)
 * [Limits](foundations/limits.md)
 * [Research frontiers](foundations/research-frontiers.md)
 

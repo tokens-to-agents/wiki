@@ -111,7 +111,7 @@ The model asks, the harness decides. What you write in the instructions is a req
 * **A second model** judges what an action does. It cannot open a file, [on purpose](https://www.anthropic.com/research/claude-code-auto-mode): a text hidden there could deceive it too. In Anthropic's own test, it let 17 % of 52 actions pass that went beyond what the user had asked.
 * **A sandbox:** The operating system limits a command while it runs. In [Claude Code](https://code.claude.com/docs/en/sandboxing), you turn it on with `/sandbox`: commands then write only in the folder of the project and reach only the sites you accept, but can still read most of your files. To shut in the whole harness, run it in a container or a virtual machine.
 
-Reading is not free of risk either: a web page can hold orders for the model, and a tool that reads your files next to one that sends emails is a way out for them (see **Agent security**).
+Reading is not free of risk either: a web page can hold orders for the model, and a tool that reads your files next to one that sends emails is a way out for them (see [Agent security](../agent-security.md)).
 
 ### Using a screen
 

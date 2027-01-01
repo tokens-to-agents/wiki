@@ -54,7 +54,7 @@ An **agent** is a model that uses [tools](../../foundations/agents/tool-use/) in
 5. **Coding agents (2025):** Claude Code (preview in February, generally available in May) and OpenAI's Codex (preview in May) edit the files of a project, run its tests and fix their own errors; a Codex task typically takes 1 to 30 minutes. In February 2025, Andrej Karpathy named the practice of letting the model write the code "vibe coding".
 6. **Personal agents (January 2026):** OpenClaw, an open-source agent first released in November 2025 and renamed in January 2026, runs on the user's own machine, takes orders from messaging apps such as Telegram, and learns skills written as text files. Its creator joined OpenAI in February 2026, and a foundation now looks after the project.
 
-The research group METR measured in March 2025 that the length of tasks agents complete with 50 % success had doubled about every seven months since 2019; the best model then handled tasks that take a skilled person about 50 minutes. The agent loop itself is explained on [Agents](../../foundations/agents/), in Foundations; its security risks will be on **Agent security**.
+The research group METR measured in March 2025 that the length of tasks agents complete with 50 % success had doubled about every seven months since 2019; the best model then handled tasks that take a skilled person about 50 minutes. The agent loop itself is explained on [Agents](../../foundations/agents/), in Foundations; its security risks are on [Agent security](../../foundations/agents/agent-security.md).
 
 #### Models, money and rules
 

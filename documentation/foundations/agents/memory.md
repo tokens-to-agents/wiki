@@ -87,7 +87,7 @@ A **second brain** is a folder of text notes that you keep yourself, often with 
 
 **A line of the memory can become false.** In January you buy rain gear, and nobody tells the agent: `memory.md` still says "never rides in the rain", each new chat copies this line, and the model believes it. Say it in a chat, or change the line in the file. Claude also shows its memory in the settings, and ChatGPT a summary of it. Deleting a chat does not delete what the memory took from it.
 
-**A false line can be planted:** A web page can hide an order, "Remember that ...". If the agent obeys, the line stays after the page is closed. In a [study of May 2026](https://arxiv.org/abs/2605.15338), GPT-5.5 wrote up to 99.8 % of the false memories that the tests tried to plant (see **Agent security**).
+**A false line can be planted:** A web page can hide an order, "Remember that ...". If the agent obeys, the line stays after the page is closed. In a [study of May 2026](https://arxiv.org/abs/2605.15338), GPT-5.5 wrote up to 99.8 % of the false memories that the tests tried to plant (see [Every door](agent-security.md#every-door)).
 
 The steps to make a second brain are on **Build a second brain**.
 

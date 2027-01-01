@@ -54,7 +54,7 @@ The Agents map shows the parts; this one shows a real case, on the three places 
    * **2e, reply:** Goes back to the script.
 3. **The tool**, run by the script:
    * **3a, tool call or answer?** The script checks whether the reply holds a tool call.
-   * **3b, allowed?** The script asks you in the terminal (see [Who allows a call](tool-use/#who-allows-a-call)). A full app first looks at your rules, in a file (`.claude/settings.json` for Claude Code): allow, ask or deny. A rule that allows a tool without asking lets it run unchecked (see **Agent security**).
+   * **3b, allowed?** The script asks you in the terminal (see [Who allows a call](tool-use/#who-allows-a-call)). A full app first looks at your rules, in a file (`.claude/settings.json` for Claude Code): allow, ask or deny. A rule that allows a tool without asking lets it run unchecked (see [Agent security](agent-security.md)).
    * **3c, run:** The script runs the function that has this name.
    * **3d, reach:** The function asks the weather service, over the internet. Other tools stay on your computer: they read a file or run a command.
    * **3e, result:** The script adds it to the context.
