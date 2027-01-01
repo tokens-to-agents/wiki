@@ -48,6 +48,7 @@
   * [RAG](foundations/agents/rag/README.md)
     * [Embeddings](foundations/agents/rag/embeddings.md)
   * [Memory](foundations/agents/memory.md)
+  * [Multi-agent](foundations/agents/multi-agent.md)
 * [Limits](foundations/limits.md)
 * [Research frontiers](foundations/research-frontiers.md)
 

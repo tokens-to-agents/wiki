@@ -138,7 +138,7 @@ No definition of an agent is official; what separates the cases is who decides t
 * **A workflow:** Code fixes the steps in advance, here a search in your documents, then one generation (see [Who starts the search](rag/#who-starts-the-search)). Anthropic calls this a workflow, and calls workflows and agents together agentic systems.
 * **An agent:** The model decides each next step, and the harness loops until a generation writes no tool call.
 * **Agentic:** The adjective of agent: able to choose and take its own steps toward a goal, without being told each one. It is a matter of degree, from a few steps left to the model to all of them, and it applies to one agent as well as to several. Andrew Ng made it popular in 2024, to avoid sorting every system into agent or not agent.
-* **Several agents:** One agent's tool call starts another agent, with its own loop and context; only its final text comes back (see **Multi-agent**).
+* **Several agents:** One agent's tool call starts another agent, with its own loop and context; only its final text comes back (see [Multi-agent](multi-agent.md)).
 
 A voice agent runs the same loop with speech at both ends (see [Audio & speech](../inference/audio-and-speech.md)). The experts of a [mixture of experts](../model/inside-a-model/mixture-of-experts.md) are parts of one layer of one model, not agents.
 

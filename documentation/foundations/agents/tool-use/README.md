@@ -54,7 +54,7 @@ A tool is any function that someone has written, so the list has no end. What ma
 * **Commands:** One single tool, for all that you can type in a terminal: `ls` or `rm` is its argument, not a tool. It is the most useful tool of a coding agent and the hardest to control.
 * **Online services:** The code of the tool calls the service's API with your account. Most harnesses search the web by themselves; for your emails, you plug in an MCP server.
 * **A screen:** Pictures in, clicks out, for programs that have no tool (see [Using a screen](./#using-a-screen)).
-* **You, or another agent:** A question to you is a tool call too, and so is the work given to a sub-agent (see **Multi-agent**).
+* **You, or another agent:** A question to you is a tool call too, and so is the work given to a sub-agent (see [Multi-agent](../multi-agent.md)).
 * **Who runs it:** The harness, for most tools. A provider also runs a few on its own servers, such as web search on [Anthropic's API](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview).
 
 The most common tools, with their names in [Claude Code](https://code.claude.com/docs/en/tools-reference) ([OpenAI's API](https://developers.openai.com/api/docs/guides/tools) has a similar list):

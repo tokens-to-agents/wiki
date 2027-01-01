@@ -33,7 +33,7 @@ This page opens the **Memory** box of the [Agents](./) map: what an agent keeps 
 
 In a new chat, the model has kept nothing. What you said in another one is not in front of it, unless something puts it back.
 
-<figure><img src="../../.gitbook/assets/0.memory_ai-memory-why_v1.png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../.gitbook/assets/0.memory_ai-memory-why_v2.png" alt=""><figcaption></figcaption></figure>
 
 * **Without memory:** You ask "Can I go to my meeting by bike today?". The agent finds the agenda and the weather, and answers "Yes, with a raincoat". It cannot know that you never ride in the rain.
 * **With memory:** The harness has copied `memory.md` at the start of the chat, and the answer is to take the metro. The model is the same.
@@ -51,7 +51,7 @@ This section opens chat 1. The context window holds two parts: the start of the 
 
 1. **You open the chat:** The harness reads `memory.md` on the disk and copies it into the context, before your first message.
 2. **You talk:** You say that you have bought the lock, and that you never ride in the rain. The model calls a tool that changes the file: one line is deleted, because it is no longer true, and one is added. It does so because you ask for it, or because it judges that the fact will be useful. [Claude Code](https://code.claude.com/docs/en/memory) does both. The copy in the context does not change during the chat, but the model still has your message in front of it.
-3. **The window is nearly full:** Some harnesses add a message of their own to the conversation, which you do not see: it asks the model to save what is not written yet. [OpenClaw](https://docs.openclaw.ai/concepts/memory) does it by default. Here the four routes are long, so the model puts them in `cycling.md` and adds one line with this name to `memory.md`. No standard fixes how this line is written: it needs the subject, so that the model knows when to open the file, and the name of the file.
+3. **The window is nearly full:** The harness counts the tokens. Near the limit, before the summary of step 4 loses details, some harnesses add a message of their own to the conversation, which you do not see: it asks the model to save what is not written yet. [OpenClaw](https://docs.openclaw.ai/concepts/memory) does it by default. Here the four routes are long, so the model puts them in `cycling.md` and adds one line with this name to `memory.md`. No standard fixes how this line is written: it needs the subject, so that the model knows when to open the file, and the name of the file.
 4. **You go on, and one day you open a new chat:** If you go on (4a), the model writes a summary that replaces the messages (**compaction**, see [As the context grows](context-and-prompt.md#as-the-context-grows)). If you open a new chat (4b), there is no message and no summary. In both cases `memory.md` is copied again, with its new lines ([Claude Code](https://code.claude.com/docs/en/context-window) does so after a compaction too).
 
 **The saved chat is not the memory.** The app also saves every message (the **transcript**), so that you can open the same chat again. Claude and ChatGPT keep it on their servers. [Claude Code](https://code.claude.com/docs/en/sessions) keeps it on your computer, for 30 days by default. It takes little room: a chat of 1 million tokens is about 4 MB of text, because a token is about 4 characters on average in English. A new chat does not read it, unless the agent has a tool to search in the old chats.

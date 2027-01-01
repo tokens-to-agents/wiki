@@ -64,7 +64,7 @@ An **agent** is a model plus the program that runs it, its **harness** (also cal
 
 5. **Context:** The **context** is everything the model reads for one **generation** (one run of the model, from the context to its end token), and the model sees nothing else: the harness's files, keys and code stay outside it unless a tool puts them in. The harness builds it from a system prompt listing the tools the model may call (here `get_current_weather(city)`), the conversation, earlier tool results, and anything kept in its [memory](agents/memory.md) or retrieved from documents ([RAG](agents/rag/)); it is sent whole for every generation, because the model keeps nothing from one to the next.
 6. **Model:** The model runs as in Inference and writes text. That text is either an answer for you or a **tool call**, a short structured message such as `{"name": "get_current_weather", "parameters": {"city": "Paris"}}`. Llama 3.1 Instruct models were trained to write such calls for tools described in their prompt.
-7. **Tool:** The harness reads the tool call and runs the tool with its arguments, after your approval if you required one. A tool can be a function inside the harness, a web service, a file on disk, an [MCP](agents/tool-use/mcp.md) server (a standard way to plug tools into any harness), or another agent with its own loop (a sub-agent).
+7. **Tool:** The harness reads the tool call and runs the tool with its arguments, after your approval if you required one. A tool can be a function inside the harness, a web service, a file on disk, an [MCP](agents/tool-use/mcp.md) server (a standard way to plug tools into any harness), or another agent with its own loop (a [sub-agent](agents/multi-agent.md)).
 8. **Result:** The tool's output is added to the context, and the loop goes back to step 5 until the model writes an answer. This text was written neither by you nor by the harness: a web page or an email can contain instructions that steer the model, the main security risk of agents.
 
 The model only writes text; everything an agent does in the world, the harness does. The same loop runs in a chat app with web search, in coding agents such as Claude Code or Codex, in personal agents such as Muse, dots, Grok Bot or OpenClaw, and in a script of a few lines around Ollama's API.
@@ -90,7 +90,7 @@ The model only writes text; everything an agent does in the world, the harness d
   * [Tool use](agents/tool-use/): what a tool is, what tools can do, how the model chooses and writes a call, and who allows it, with its sub-page [MCP](agents/tool-use/mcp.md), the standard plug for tools made by others.
   * [RAG](agents/rag/): answering from your own documents, when a search is needed and how it works, with its sub-page [Embeddings](agents/rag/embeddings.md), the lists of numbers that compare meanings.
   * [Memory](agents/memory.md): what an agent keeps when its context fills up and from one chat to the next, how this memory comes back, and what a second brain is.
-  * **Multi-agent**: an agent that hands parts of a task to other agents.
+  * [Multi-agent](agents/multi-agent.md): an agent that hands parts of a task to other agents, when it helps, and what it costs.
   * **Agent security**: prompt injection, and the permissions and sandboxes that limit it.
 * **Limits**: hallucinations, knowledge cutoff and the other limits of today's models, each linked to its cause.
 * **Research frontiers**: what research is working on next.
